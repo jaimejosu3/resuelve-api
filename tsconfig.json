@@ -1,0 +1,5 @@
+{
+  "extends": "@jaimejosu3/resuelve-tsconfig/nest.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["src", "test", "*.config.ts"]
+}

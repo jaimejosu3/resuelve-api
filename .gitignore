@@ -1,0 +1,56 @@
+# Dependencias
+node_modules/
+
+# Builds y cachés del monorepo / Next.js / Expo
+.turbo/
+.next/
+out/
+.expo/
+dist/
+web-build/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+expo-env.d.ts
+
+# Carpetas nativas generadas y binarios móviles
+/android/
+/ios/
+apk/
+.kotlin/
+*.apk
+*.aab
+*.ipa
+
+# Certificados, llaves y secretos
+.env*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+*.orig.*
+
+# Metro / debug / logs
+.metro-health-check*
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Repo aparte (público) con su propio git
+docs/entrega/cuestionario-github/

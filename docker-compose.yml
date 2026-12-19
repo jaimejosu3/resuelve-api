@@ -1,0 +1,27 @@
+# Servicios para desarrollo y pruebas. Puertos distintos de los habituales para no chocar con otros instalados.
+name: resuelve
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: resuelve
+      POSTGRES_PASSWORD: resuelve
+      POSTGRES_DB: resuelve
+    ports: ['127.0.0.1:5433:5432']
+    volumes: ['postgres:/var/lib/postgresql/data']
+    healthcheck:
+      # Por TCP: durante la inicialización, Postgres solo escucha por socket local.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U resuelve']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:8-alpine
+    ports: ['127.0.0.1:6380:6379']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  postgres:
