@@ -1,0 +1,9 @@
+{
+  "install": "set -euo pipefail; sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; if [ -s /opt/nvm/nvm.sh ]; then export NVM_DIR=/opt/nvm; . \"$NVM_DIR/nvm.sh\"; nvm ls 24 >/dev/null 2>&1 || nvm install 24; nvm alias default 24 >/dev/null; NODE24_BIN=\"$(dirname \"$(nvm which 24)\")\"; grep -qxF \"export PATH=\\\"$NODE24_BIN:\\$PATH\\\"\" ~/.bashrc 2>/dev/null || echo \"export PATH=\\\"$NODE24_BIN:\\$PATH\\\"\" >> ~/.bashrc; export PATH=\"$NODE24_BIN:$PATH\"; fi; (pnpm -v 2>/dev/null | grep -qx '10.34.9') || npm install -g pnpm@10.34.9; grep -qxF '//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}' ~/.npmrc 2>/dev/null || printf '%s\\n' '//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}' >> ~/.npmrc; [ -f .env ] || cp .env.example .env; pnpm install --frozen-lockfile; docker compose up -d --wait; pnpm build && pnpm db:migrate && pnpm db:seed",
+  "terminals": [
+    {
+      "name": "resuelve-api",
+      "command": "pnpm dev"
+    }
+  ]
+}
